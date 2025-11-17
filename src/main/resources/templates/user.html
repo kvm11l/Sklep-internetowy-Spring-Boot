@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+  <title>User Page</title>
+  <style>
+        body {
+            font-family: system-ui;
+            background-color: #f5f5f5;
+            margin: 0;
+            padding: 0;
+        }
+        h1 {
+            text-align: center;
+            margin-top: 50px;
+        }
+        .container {
+            text-align: center;
+            margin-top: 50px;
+        }
+        .logout-button {
+            margin-top: 20px;
+        }
+    </style>
+</head>
+<body>
+<h1>Wstęp tylko dla Admina, aby móc dodać nowe rzeczy do sklepu zaloguj się jako admin.</h1>
+<div class="container">
+  <form th:action="@{/logout}" method="post">
+    <button type="submit" class="logout-button">Logout</button>
+  </form>
+</div>
+</body>
+</html>

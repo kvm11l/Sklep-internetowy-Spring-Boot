@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Sklep internetowy</title>
+    <link rel="stylesheet" type="text/css" href="/style.css">
+</head>
+<body>
+<header th:replace="fragments/header :: ShopHeader"></header>
+
+<div class="main-content">
+    <!-- Komunikat potwierdzenia zamówienia -->
+    <div th:if="${orderConfirmed}" class="order-confirmation">
+        <h2>Dziękujemy za złożenie zamówienia!</h2>
+        <p>Twoje zamówienie zostało pomyślnie przyjęte.</p>
+        <a th:href="@{/}" class="add-btn">Powrót do sklepu</a>
+    </div>
+
+    <!-- Formularz zamówienia -->
+    <div th:unless="${orderConfirmed}" class="order-container">
+        <div class="order-summary">
+            <h2>Podsumowanie zamówienia</h2>
+            <table class="cart-table">
+                <thead>
+                <tr>
+                    <th>#</th>
+                    <th>Nazwa</th>
+                    <th>Ilość</th>
+                    <th>Suma</th>
+                </tr>
+                </thead>
+                <tbody>
+                <tr th:each="cartItem, iterStat : ${@cart.cartItems}">
+                    <td th:text="${iterStat.index + 1}"></td>
+                    <td>
+                        <div class="item-name-container">
+                            <img th:src="@{${cartItem.item.imgUrl}}" alt="Item Image" class="item-image">
+                            <span th:text="${cartItem.item.name}"></span>
+                        </div>
+                    </td>
+                    <td th:text="${cartItem.counter}"></td>
+                    <td th:text="${#numbers.formatDecimal(cartItem.price, 1, 2)} + ' zł'"></td>
+                </tr>
+                </tbody>
+                <tfoot>
+                <tr>
+                    <td colspan="2" style="text-align: right;">Wartość produktów:</td>
+                    <td colspan="2" th:text="${#numbers.formatDecimal(@cart.sum, 1, 2)} + ' zł'"></td>
+                </tr>
+                <tr>
+                    <td colspan="2" style="text-align: right;">Dostawa:</td>
+                    <td colspan="2" id="delivery-cost">0.00 zł</td>
+                </tr>
+                <tr class="total-row">
+                    <td colspan="2" style="text-align: right;">Do zapłaty:</td>
+                    <td colspan="2" id="total-cost" th:text="${#numbers.formatDecimal(@cart.sum, 1, 2)} + ' zł'"></td>
+                </tr>
+                </tfoot>
+            </table>
+        </div>
+
+        <div class="order-details-container">
+            <div class="shipping-details">
+                <h2>Dane do wysyłki</h2>
+                <form th:action="@{/order/saveorder}" method="post" id="orderForm">
+                    <div class="form-group">
+                        <label for="firstName">Imię</label>
+                        <input type="text" id="firstName" name="firstName" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="lastName">Nazwisko</label>
+                        <input type="text" id="lastName" name="lastName" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="address">Adres</label>
+                        <input type="text" id="address" name="address" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="postCode">Kod pocztowy</label>
+                        <input type="text" id="postCode" name="postCode"
+                               pattern="\d{2}-\d{3}"
+                               title="Wprowadź poprawny kod pocztowy w formacie XX-XXX (np. 41-100)"
+                               required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="city">Miasto</label>
+                        <input type="text" id="city" name="city" required>
+                    </div>
+            </div>
+
+            <div class="delivery-options">
+                <h2>Sposób dostawy</h2>
+                <div class="delivery-option">
+                    <label for="dhl">
+            <span class="delivery-content">
+                <img src="https://download.logo.wine/logo/DHL/DHL-Logo.wine.png" alt="DHL" class="delivery-logo">
+                <span>Kurier DHL - 9.90 zł</span>
+            </span>
+                        <input type="radio" id="dhl" name="delivery" value="DHL" checked>
+                    </label>
+                </div>
+                <div class="delivery-option">
+                    <label for="inpost">
+            <span class="delivery-content">
+                <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/c/c5/InPost_logo.svg/2560px-InPost_logo.svg.png" alt="InPost" class="delivery-logo">
+                <span>Kurier InPost - 14.99 zł</span>
+            </span>
+                        <input type="radio" id="inpost" name="delivery" value="InPost">
+                    </label>
+                </div>
+                <div class="delivery-option">
+                    <label for="paczkomat">
+            <span class="delivery-content">
+                <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/c/c5/InPost_logo.svg/2560px-InPost_logo.svg.png" alt="Paczkomat" class="delivery-logo">
+                <span>Paczkomat InPost - 10.99 zł</span>
+            </span>
+                        <input type="radio" id="paczkomat" name="delivery" value="Paczkomat">
+                    </label>
+                    <div id="paczkomat-code-container" style="display: none; margin-top: 10px;">
+                        <label for="paczkomat-code">Numer paczkomatu:</label>
+                        <input type="text" id="paczkomat-code" name="paczkomatCode" placeholder="Wpisz kod paczkomatu">
+                    </div>
+                </div>
+
+                <button type="submit" class="submit-btn">Zamów</button>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+    // Automatyczne wstawianie myślnika w kodzie pocztowym
+    document.getElementById('postCode').addEventListener('input', function(e) {
+        if (this.value.length === 2 && !this.value.includes('-')) {
+            this.value = this.value + '-';
+        }
+    });
+
+    // Obliczanie kosztów dostawy
+    const deliveryOptions = document.querySelectorAll('input[name="delivery"]');
+    const deliveryCostElement = document.getElementById('delivery-cost');
+    const totalCostElement = document.getElementById('total-cost');
+    const cartSum = parseFloat([[${@cart.sum}]]);
+
+    deliveryOptions.forEach(option => {
+        option.addEventListener('change', function() {
+            const deliveryCost = parseDeliveryCost(this.value);
+            updateTotalCost(deliveryCost);
+        });
+    });
+
+    function parseDeliveryCost(deliveryMethod) {
+        switch(deliveryMethod) {
+            case 'DHL': return 9.90;
+            case 'InPost': return 14.99;
+            case 'Paczkomat': return 10.99;
+            default: return 0;
+        }
+    }
+
+    function updateTotalCost(deliveryCost) {
+        deliveryCostElement.textContent = deliveryCost.toFixed(2) + ' zł';
+        const totalCost = cartSum + deliveryCost;
+        totalCostElement.textContent = totalCost.toFixed(2) + ' zł';
+    }
+
+    // Inicjalizacja kosztów przy załadowaniu strony
+    document.addEventListener('DOMContentLoaded', function() {
+        const selectedDelivery = document.querySelector('input[name="delivery"]:checked').value;
+        const initialDeliveryCost = parseDeliveryCost(selectedDelivery);
+        updateTotalCost(initialDeliveryCost);
+    });
+
+    // Obsługa wyświetlania pola dla paczkomatu
+    document.getElementById('paczkomat').addEventListener('change', function() {
+        document.getElementById('paczkomat-code-container').style.display = this.checked ? 'block' : 'none';
+    });
+    document.querySelectorAll('input[name="delivery"]:not(#paczkomat)').forEach(radio => {
+        radio.addEventListener('change', function() {
+            document.getElementById('paczkomat-code-container').style.display = 'none';
+        });
+    });
+</script>
+</body>
+</html>

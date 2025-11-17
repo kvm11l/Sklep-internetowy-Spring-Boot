@@ -1,0 +1,865 @@
+:root {
+    --primary-color: #2c3e50;
+    --secondary-color: #34495e;
+    --accent-color: #3498db;
+    --light-color: #ecf0f1;
+    --dark-color: #2c3e50;
+    --success-color: #2ecc71;
+    --error-color: #e74c3c;
+    --border-radius: 8px;
+    --box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+    --transition: all 0.3s ease;
+}
+
+body {
+    margin: 0;
+    font-family: 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, 'Open Sans', 'Helvetica Neue', sans-serif;
+    background-color: #f5f7fa;
+    color: #333;
+    line-height: 1.6;
+}
+
+header {
+    background-color: var(--primary-color);
+    color: white;
+    padding: 15px 5%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    box-shadow: var(--box-shadow);
+    position: sticky;
+    top: 0;
+    z-index: 100;
+}
+
+.home-link, .admin-link, .cart-icon {
+    color: white;
+    text-decoration: none;
+    font-weight: 500;
+    transition: var(--transition);
+}
+
+.home-link:hover, .admin-link:hover, .cart-icon:hover {
+    color: var(--accent-color);
+    transform: translateY(-2px);
+}
+
+.title {
+    font-size: 1.6rem;
+    font-weight: 700;
+}
+
+.main-content {
+    display: flex;
+    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+    gap: 25px;
+    width: 85%;
+    margin: 30px auto;
+    padding: 25px;
+    background-color: white;
+    border-radius: var(--border-radius);
+    box-shadow: var(--box-shadow);
+}
+
+.main-content--grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+    gap: 25px;
+    width: 85%;
+    margin: 30px auto;
+    padding: 25px;
+    background-color: white;
+    border-radius: var(--border-radius);
+    box-shadow: var(--box-shadow);
+}
+
+.item {
+    display: flex;
+    flex-direction: column;
+    background-color: white;
+    border-radius: var(--border-radius);
+    overflow: hidden;
+    box-shadow: var(--box-shadow);
+    transition: var(--transition);
+    height: 100%; /* Wymusza tę samą wysokość dla wszystkich kart */
+}
+
+.item:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 10px 20px rgba(0, 0, 0, 0.15);
+}
+
+.item-name {
+    background-color: var(--secondary-color);
+    color: white;
+    text-align: center;
+    padding: 12px;
+    font-size: 1.1rem; /* Nieco mniejsza czcionka */
+    font-weight: 600;
+    margin: 0;
+    height: 80px; /* Stała wysokość */
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    line-height: 1.3; /* Lepsze odstępy między wierszami */
+    overflow: hidden; /* Ukrywa tekst wychodzący poza kontener */
+    text-overflow: ellipsis; /* Dodaje "..." jeśli tekst jest za długi */
+    -webkit-line-clamp: 3; /* Limit 3 linii tekstu */
+    -webkit-box-orient: vertical;
+    word-break: break-word; /* Złamanie długich słów */
+}
+
+.item-image-container {
+    flex: 1; /* Rozciąga kontener zdjęcia aby wypełnić dostępną przestrzeń */
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 15px;
+}
+
+.item img {
+    width: 100%;
+    max-height: 180px;
+    object-fit: contain;
+}
+
+.item-footer {
+    padding: 0 15px 15px;
+    margin-top: auto; /* Przyciska footer do dołu */
+}
+
+.price-container {
+    text-align: center;
+    margin: 10px 0;
+    font-size: 1.1rem;
+    font-weight: 500;
+}
+
+.add-btn {
+    display: block;
+    width: 90%;
+    padding: 10px;
+    background-color: var(--accent-color);
+    color: white;
+    text-align: center;
+    border-radius: var(--border-radius);
+    font-weight: 500;
+    transition: var(--transition);
+    border: none;
+    cursor: pointer;
+    text-decoration: none;
+}
+
+.add-btn:hover {
+    background-color: var(--primary-color);
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 20px 0;
+    box-shadow: var(--box-shadow);
+    border-radius: var(--border-radius);
+    overflow: hidden;
+}
+
+th, td {
+    padding: 12px 15px;
+    text-align: left;
+    border-bottom: 1px solid #ddd;
+}
+
+th {
+    background-color: var(--primary-color);
+    color: white;
+    font-weight: 600;
+}
+
+tr:hover {
+    background-color: #f5f5f5;
+}
+
+td img {
+    width: 50px;
+    height: 50px;
+    border-radius: 50%;
+    object-fit: cover;
+}
+
+.mbtn {
+    background-color: var(--accent-color);
+    color: white;
+    text-decoration: none;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 30px;
+    height: 30px;
+    text-align: center;
+    border-radius: 50%;
+    font-size: 1rem;
+    font-weight: bold;
+    margin: 0 5px;
+    transition: var(--transition);
+}
+
+.mbtn:hover {
+    background-color: var(--primary-color);
+    transform: scale(1.1);
+}
+
+form {
+    margin-top: 30px;
+    display: flex;
+    flex-direction: column;
+    width: 100%;
+    max-width: 500px;
+    margin: 0 auto;
+}
+
+form label {
+    margin: 10px 0 5px;
+    font-weight: 500;
+}
+
+form input {
+    padding: 12px;
+    border: 1px solid #ddd;
+    border-radius: var(--border-radius);
+    margin-bottom: 15px;
+    font-size: 1rem;
+    transition: var(--transition);
+}
+
+form input:focus {
+    outline: none;
+    border-color: var(--accent-color);
+    box-shadow: 0 0 0 2px rgba(52, 152, 219, 0.2);
+}
+
+button[type="submit"] {
+    background-color: var(--accent-color);
+    color: white;
+    padding: 12px;
+    border: none;
+    border-radius: var(--border-radius);
+    font-size: 1rem;
+    font-weight: 500;
+    cursor: pointer;
+    transition: var(--transition);
+    margin-top: 15px;
+}
+
+button[type="submit"]:hover {
+    background-color: var(--primary-color);
+}
+
+.infoMsg {
+    color: var(--success-color);
+    font-size: 1.2rem;
+    text-align: center;
+    margin: 20px 0;
+    padding: 10px;
+    background-color: rgba(46, 204, 113, 0.1);
+    border-radius: var(--border-radius);
+}
+
+.logout-button {
+    background-color: var(--error-color);
+    color: white;
+    padding: 10px 20px;
+    border: none;
+    border-radius: var(--border-radius);
+    font-size: 1rem;
+    cursor: pointer;
+    transition: var(--transition);
+}
+
+.logout-button:hover {
+    background-color: #c0392b;
+}
+
+/* Style dla panelu admina */
+.admin-form-container {
+    max-width: 600px;
+    margin: 30px auto;
+    padding: 30px;
+    background: white;
+    border-radius: var(--border-radius);
+    box-shadow: var(--box-shadow);
+}
+
+.admin-form-title {
+    color: var(--primary-color);
+    text-align: center;
+    margin-bottom: 30px;
+    font-size: 1.8rem;
+}
+
+.admin-form {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+.secondary-btn {
+    background-color: var(--secondary-color) !important;
+    color: white !important;
+}
+
+.secondary-btn:hover {
+    background-color: var(--primary-color) !important;
+}
+
+.form-group {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.form-group label {
+    font-weight: 500;
+    color: var(--secondary-color);
+}
+
+.form-input {
+    padding: 12px;
+    border: 1px solid #ddd;
+    border-radius: var(--border-radius);
+    font-size: 1rem;
+    transition: var(--transition);
+}
+
+.form-input:focus {
+    outline: none;
+    border-color: var(--accent-color);
+    box-shadow: 0 0 0 2px rgba(52, 152, 219, 0.2);
+}
+
+.form-hint {
+    color: #666;
+    font-size: 0.8rem;
+    margin-top: 4px;
+}
+
+.form-actions {
+    display: flex;
+    gap: 15px;
+}
+
+.submit-btn, .admin-btn, .secondary-btn {
+    padding: 12px 20px;
+    border: none;
+    border-radius: var(--border-radius);
+    font-size: 1rem;
+    font-weight: 500;
+    cursor: pointer;
+    transition: var(--transition);
+    text-align: center;
+    text-decoration: none;
+    flex: 1;
+}
+
+.submit-btn {
+    background-color: var(--success-color);
+    color: white;
+}
+
+.submit-btn:hover {
+    background-color: #27ae60;
+}
+
+.admin-btn, .secondary-btn {
+    background-color: var(--secondary-color);
+    color: white;
+}
+
+.admin-btn:hover, .secondary-btn:hover {
+    background-color: var(--primary-color);
+}
+
+.logout-form {
+    margin-top: 30px;
+    text-align: center;
+}
+
+.logout-button {
+    background-color: var(--error-color);
+    color: white;
+    padding: 10px 20px;
+    border: none;
+    border-radius: var(--border-radius);
+    font-size: 1rem;
+    cursor: pointer;
+    transition: var(--transition);
+}
+
+.logout-button:hover {
+    background-color: #c0392b;
+}
+
+input:invalid {
+    border-color: var(--error-color);
+}
+
+input:invalid:focus {
+    box-shadow: 0 0 0 2px rgba(231, 76, 60, 0.2);
+}
+
+.error-message {
+    color: var(--error-color);
+    font-size: 0.8rem;
+    margin-top: -10px;
+    margin-bottom: 10px;
+    display: none;
+}
+
+input:invalid ~ .error-message {
+    display: block;
+}
+
+.order-confirmation {
+    text-align: center;
+    padding: 40px;
+    background-color: rgba(46, 204, 113, 0.1);
+    border-radius: 8px;
+    margin: 30px auto; /* Wyśrodkowanie w poziomie */
+    max-width: 600px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    min-height: 300px; /* Stała wysokość dla lepszego wyglądu */
+}
+
+.order-confirmation h2 {
+    color: #2ecc71;
+    margin-bottom: 15px;
+    font-size: 1.8rem;
+}
+
+.order-confirmation p {
+    font-size: 1.2rem;
+    margin-bottom: 25px;
+}
+
+.order-confirmation .add-btn {
+    margin-top: 20px;
+    width: auto;
+    padding: 12px 30px;
+}
+
+.cart-container {
+    width: 100%;
+    display: flex;
+    justify-content: center;
+    align-items: first baseline;
+    min-height: 60vh; /*  odpowiednia wysokość dla wyśrodkowania w pionie */
+}
+
+.empty-cart-message {
+    text-align: center;
+    padding: 30px;
+    background-color: rgba(236, 240, 241, 0.8);
+    border-radius: 8px;
+    margin: 20px auto;
+    width: 100%;
+    max-width: 500px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+}
+
+.empty-cart-message h3 {
+    color: var(--primary-color);
+    margin-bottom: 10px;
+}
+
+.empty-cart-message p {
+    margin-bottom: 20px;
+    color: var(--secondary-color);
+}
+
+.empty-cart-message .add-btn {
+    margin-top: 15px;
+}
+
+/* Tabela koszyka */
+.cart-table {
+  width: 100%;
+  border-collapse: collapse;
+  table-layout: fixed;
+}
+
+.cart-table th {
+  padding: 12px 8px;
+  text-align: left;
+  background-color: var(--primary-color);
+  color: white;
+  border-bottom: 2px solid var(--secondary-color);
+}
+
+.cart-table td {
+  padding: 12px 8px;
+  border-bottom: 1px solid #e0e0e0;
+  vertical-align: middle;
+}
+
+/* Kolumny tabeli */
+.col-number {
+  width: 5%;
+  text-align: center;
+}
+
+.col-image {
+  width: 10%;
+}
+
+.col-name {
+  width: 35%;
+}
+
+.col-quantity {
+  width: 20%;
+}
+
+.col-price {
+  width: 15%;
+  text-align: right;
+}
+
+.col-actions {
+  width: 15%;
+  text-align: center;
+}
+
+/* Kontrolki ilości */
+.quantity-controls {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+}
+
+.quantity-value {
+  min-width: 20px;
+  text-align: center;
+  font-weight: bold;
+}
+
+/* Obrazki produktów */
+.cart-item-image {
+  width: 50px;
+  height: 50px;
+  object-fit: contain;
+  border-radius: 4px;
+  display: block;
+  margin: 0 auto;
+}
+
+/* Przyciski */
+.mbtn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 28px;
+  height: 28px;
+  background-color: var(--accent-color);
+  color: white;
+  border: none;
+  border-radius: 4px;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  font-weight: bold;
+}
+
+.mbtn:hover {
+  background-color: var(--primary-color);
+  transform: scale(1.05);
+}
+
+.remove-btn {
+  background-color: #e74c3c;
+}
+
+.remove-btn:hover {
+  background-color: #c0392b;
+}
+
+/* Podsumowanie */
+.cart-summary {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  margin-top: 20px;
+  padding-top: 20px;
+  border-top: 2px solid var(--secondary-color);
+}
+
+.total-amount {
+  font-size: 1.2rem;
+  font-weight: bold;
+  margin-bottom: 15px;
+}
+
+.proceed-btn {
+  padding: 10px 20px;
+  width: auto;
+}
+
+.order-container {
+    display: flex;
+    flex-direction: column;
+    gap: 30px;
+    width: 100%;
+}
+
+.order-summary {
+    background: white;
+    padding: 20px;
+    border-radius: 8px;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+}
+
+.order-summary h2 {
+    margin-top: 0;
+    color: var(--primary-color);
+    border-bottom: 1px solid #eee;
+    padding-bottom: 10px;
+}
+
+.order-details-container {
+    display: flex;
+    gap: 30px;
+    width: 100%;
+}
+
+.shipping-details, .delivery-options {
+    flex: 1;
+    background: white;
+    padding: 20px;
+    border-radius: 8px;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+}
+
+.shipping-details h2, .delivery-options h2 {
+    margin-top: 0;
+    color: var(--primary-color);
+    border-bottom: 1px solid #eee;
+    padding-bottom: 10px;
+}
+
+.form-group {
+    margin-bottom: 15px;
+}
+
+.form-group label {
+    display: block;
+    margin-bottom: 5px;
+    font-weight: 500;
+}
+
+.form-group input {
+    width: 100%;
+    padding: 10px;
+    border: 1px solid #ddd;
+    border-radius: 4px;
+    font-size: 16px;
+}
+
+.item-name-container {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.item-image {
+    width: 40px;
+    height: 40px;
+    object-fit: contain;
+    border-radius: 4px;
+}
+
+.delivery-option {
+    margin: 15px 0;
+    padding: 15px;
+    border: 1px solid #eee;
+    border-radius: 4px;
+    transition: all 0.2s;
+}
+
+.delivery-option:hover {
+    border-color: var(--accent-color);
+}
+
+.delivery-option input[type="radio"] {
+    margin-right: 10px;
+}
+
+.submit-btn {
+    width: 100%;
+    padding: 12px;
+    background-color: var(--accent-color);
+    color: white;
+    border: none;
+    border-radius: 4px;
+    font-size: 16px;
+    font-weight: bold;
+    cursor: pointer;
+    margin-top: 20px;
+    transition: all 0.2s;
+}
+
+.submit-btn:hover {
+    background-color: var(--primary-color);
+}
+
+.cart-table {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+.cart-table th, .cart-table td {
+    padding: 12px;
+    text-align: left;
+    border-bottom: 1px solid #eee;
+}
+
+.cart-table th {
+    background-color: var(--primary-color);
+    color: white;
+}
+
+.total-row {
+    font-weight: bold;
+    font-size: 1.1em;
+}
+
+@media (max-width: 768px) {
+    .order-details-container {
+        flex-direction: column;
+    }
+}
+
+.cart-table td:last-child,
+.cart-table th:last-child {
+    text-align: right;
+    padding-right: 20px;
+}
+
+.total-row td {
+    font-weight: bold;
+    font-size: 1.1em;
+}
+
+/* Style dla opcji dostawy */
+.delivery-options {
+    flex: 1;
+    background: white;
+    padding: 20px;
+    border-radius: 8px;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+}
+
+.delivery-option {
+    display: flex;
+    align-items: flex-start; /* Zmienione z center na flex-start */
+    margin: 15px 0;
+    padding: 15px;
+    border: 1px solid #eee;
+    border-radius: 4px;
+    transition: all 0.2s;
+    flex-direction: column; /* Dodane aby elementy były pod sobą */
+}
+
+.delivery-option label {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    width: 100%;
+    cursor: pointer;
+}
+
+.delivery-option:hover {
+    border-color: var(--accent-color);
+}
+
+.delivery-option input[type="radio"] {
+    margin-left: 15px;
+    order: 2; /* Przesuwa radio button na koniec kontenera */
+}
+
+.delivery-content {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    order: 1; /* Zapewnia że zawartość jest przed radio buttonem */
+}
+
+.delivery-logo {
+    height: 25px;
+    width: auto;
+    object-fit: contain;
+}
+
+/* Style dla pola kodu paczkomatu */
+#paczkomat-code-container {
+    margin-top: 10px;
+    padding: 10px;
+    background: #f9f9f9;
+    border-radius: 4px;
+    width: 85%;
+    display: none; /* Początkowo ukryte */
+}
+
+#paczkomat-code-container label {
+    display: block;
+    margin-bottom: 5px;
+    font-weight: 500;
+    color: var(--secondary-color);
+}
+
+#paczkomat-code {
+    width: 95%;
+    padding: 8px 12px;
+    border: 1px solid #ddd;
+    border-radius: 4px;
+    font-size: 14px;
+}
+
+#paczkomat-code:focus {
+    outline: none;
+    border-color: var(--accent-color);
+    box-shadow: 0 0 0 2px rgba(52, 152, 219, 0.2);
+}
+
+/* Responsywność */
+@media (max-width: 768px) {
+    .delivery-option {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    .delivery-content {
+        margin-top: 8px;
+        margin-left: 30px; /* Wyrównanie z radio buttonem */
+    }
+
+    #paczkomat-code-container {
+        margin-left: 30px;
+    }
+
+        .admin-form-container {
+            padding: 20px;
+            margin: 20px;
+        }
+
+    .form-actions {
+        flex-direction: column;
+    }
+
+    .submit-btn, .admin-btn, .secondary-btn {
+        width: 100%;
+    }
+}

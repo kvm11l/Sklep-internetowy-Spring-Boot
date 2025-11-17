@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Sklep internetowy</title>
+    <link rel="stylesheet" type="text/css" href="/style.css">
+</head>
+<body>
+<header th:replace="fragments/header :: ShopHeader"></header>
+
+<div class="main-content--grid">
+    <!-- Pętla wyświetlająca każdy przedmiot -->
+    <div class="item" th:each="item: ${items}">
+        <p class="item-name" th:text="${item.name}" title="${item.name}"></p>
+
+        <div class="item-image-container">
+            <img th:src="@{${item.imgUrl}}" alt="Product image">
+        </div>
+
+        <div class="item-footer">
+            <div class="price-container">
+                <span>Cena: </span>
+                <span th:text="${item.price}"></span>
+                <span>zł</span>
+            </div>
+
+            <a th:href="@{'/add/' + ${item.id}}" class="add-btn">Dodaj</a>
+        </div>
+    </div>
+</div>
+</body>
+</html>
